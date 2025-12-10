@@ -18,6 +18,7 @@ export function Game() {
     async function iniciarJuego() {
         const mazoParaA: Carta[] = (await getMazoDesdeAPI()).map(c => convApi2Carta(c))
         const mazoParaB: Carta[] = (await getMazoDesdeAPI()).map(c => convApi2Carta(c))
+        console.log(`Num cartas mazos: A=${mazoParaA.length}, B=${mazoParaB.length}`)
 
         const cartaA: Carta = mazoParaA[0]
         const cartaB: Carta = mazoParaB[0]
@@ -43,9 +44,11 @@ export function Game() {
 
     async function robarCarta() {
         const nextIdx = idxJugada + 1
-        const esUltimaCarta = (mazoA.length === nextIdx-1) || (mazoB.length === nextIdx-1) 
+        if (nextIdx >= mazoA.length) return;
+        const esUltimaCarta = (mazoA.length === nextIdx+1) || (mazoB.length === nextIdx+1) 
         const cartaA: Carta = mazoA[nextIdx]
         const cartaB: Carta = mazoB[nextIdx]
+        console.log(`Idx jugada: ${nextIdx}, ${JSON.stringify({ esUltimaCarta, cartaA, cartaB })}`)
 
         const ganadorJugada = calcularGanadorJugada(cartaA, cartaB)   // 'A' || 'B'
         const puntajeA = jugadorA.puntaje + ((ganadorJugada === "A") ? 1 : 0)

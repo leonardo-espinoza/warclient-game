@@ -18,24 +18,26 @@ export function GameDisplay(props: any) {
         )
     }
     return (
-        <div>
-            <div>WAR Game</div>
+        <div style={{ display: 'flex', flexDirection: "column" }}>
             <div>
-                <button onClick={() => {
+                <h1>WAR Game</h1>
+            </div>
+            <div>
+                <button type="button" onClick={() => {
                     if (props.onIniciarJuego) {
                         props.onIniciarJuego()
                     }
                 }}>Iniciar Juego</button>
             </div>
-            <div>
-                <div>
+            <div style={{ flexDirection: "row" }}>
+                <div style={{ margin: 5 }}>
                     <PanelJugador
                         nombre="Jugador A"
                         puntaje={props.jugadorA.puntaje}
                         cartaJugada={props.jugadorA.cartaJugada}
                     /> 
                 </div>
-                <div>
+                <div style={{ margin: 5 }}>
                     <PanelJugador
                         nombre="Jugador B"
                         puntaje={props.jugadorB.puntaje}
@@ -43,12 +45,13 @@ export function GameDisplay(props: any) {
                     /> 
                 </div>
             </div>
-            <div>
-                <button onClick={() => {
+            <div>{(statusJuego === "FINALIZADO") ? "JUEGO FINALIZADO" : (
+                <button type="button" disabled={(statusJuego === "FINALIZADO")} onClick={() => {
                     if (props.onRobarCarta) {
                         props.onRobarCarta()
                     }
                 }}>Robar Carta</button>
+            )}
             </div>
         </div>
     )
