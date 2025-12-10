@@ -23,7 +23,6 @@ async function getCardsFromAPI() {
 }
 
 export async function getMazoDesdeAPI(): Promise<any[]> {
-    //fetch("deckofcardsapi.com")
     const shuffled52cards = await getCardsFromAPI()
     console.log({ shuffled52cards })
 
@@ -32,14 +31,10 @@ export async function getMazoDesdeAPI(): Promise<any[]> {
     }
 
     return shuffled52cards.cards
-    // return [
-    //     { pinta: "CORAZON", numero: 1 }
-    // ]
 }
 
 export function convApi2Carta(cartaDeAPI: any): Carta {
     const pinta = Object.keys(pintaConversor).includes(cartaDeAPI.suit) ? pintaConversor[cartaDeAPI.suit] : "NN"
     const numero = Object.keys(numeroConversor).includes(cartaDeAPI.value) ? numeroConversor[cartaDeAPI.value] : "NN"
     return { pinta, numero }
-    // return { pinta: cartaDeAPI.pinta, numero: cartaDeAPI.numero }
 }
