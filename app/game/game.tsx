@@ -2,9 +2,10 @@ import { useState } from "react"
 import { convApi2Carta, getMazoDesdeAPI } from "~/gameLogic/apiGame"
 import { calcularGanadorJugada } from "~/gameLogic/logic"
 import type { Carta, Jugador, StatusMazo } from "~/gameLogic/models"
+import { GameDisplay } from "./gamedisplay"
 
 
-export function GameDisplay() {
+export function Game() {
 
     const [statusJuego, setStatusJuego] = useState("NO-INICIADO")
     const [ganadorJuego, setGanadorJuego] = useState(null)
@@ -20,7 +21,7 @@ export function GameDisplay() {
         const cartaA: Carta = mazoParaA[0]
         const cartaB: Carta = mazoParaB[0]
 
-        const ganadorJugada = calcularGanadorJugada(cartaA, cartaB)   // { ganador: 'A' }
+        const ganadorJugada = calcularGanadorJugada(cartaA, cartaB)   // 'A' || 'B'
 
         setGanadorJuego(null)
         setMazoA({ mazo: mazoParaA, idx: 0 })
