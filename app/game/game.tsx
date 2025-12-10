@@ -8,9 +8,10 @@ import { GameDisplay } from "./gamedisplay"
 export function Game() {
 
     const [statusJuego, setStatusJuego] = useState("NO-INICIADO")
-    const [ganadorJuego, setGanadorJuego] = useState(null)
-    const [mazoA, setMazoA] = useState<StatusMazo>({ mazo: [], idx: -1 })
-    const [mazoB, setMazoB] = useState<StatusMazo>({ mazo: [], idx: -1 })
+    const [ganadorJuego, setGanadorJuego] = useState<null|string>(null)
+    const [idxJugada, setIdxJugada] = useState(-1)
+    const [mazoA, setMazoA] = useState<Carta[]>([])
+    const [mazoB, setMazoB] = useState<Carta[]>([])
     const [jugadorA, setJugadorA] = useState<Jugador>({ puntaje: 0, cartaJugada: null, statusGanador: false })
     const [jugadorB, setJugadorB] = useState<Jugador>({ puntaje: 0, cartaJugada: null, statusGanador: false })
 
@@ -24,8 +25,9 @@ export function Game() {
         const ganadorJugada = calcularGanadorJugada(cartaA, cartaB)   // 'A' || 'B'
 
         setGanadorJuego(null)
-        setMazoA({ mazo: mazoParaA, idx: 0 })
-        setMazoB({ mazo: mazoParaB, idx: 0 })
+        setMazoA(mazoParaA)
+        setMazoB(mazoParaB)
+        setIdxJugada(0)
         setJugadorA({
             puntaje: (ganadorJugada === 'A') ? 1 : 0,
             cartaJugada: cartaA,
@@ -39,7 +41,34 @@ export function Game() {
         setStatusJuego("INICIADO")
     }
 
-    async function robarCarta() {}
+    async function robarCarta() {
+        const nextIdx = idxJugada + 1
+        const esUltimaCarta = (mazoA.length === nextIdx-1) || (mazoB.length === nextIdx-1) 
+        const cartaA: Carta = mazoA[nextIdx]
+        const cartaB: Carta = mazoB[nextIdx]
+
+        const ganadorJugada = calcularGanadorJugada(cartaA, cartaB)   // 'A' || 'B'
+        const puntajeA = jugadorA.puntaje + ((ganadorJugada === "A") ? 1 : 0)
+        const puntajeB = jugadorB.puntaje + ((ganadorJugada === "B") ? 1 : 0)
+
+        if (esUltimaCarta && puntajeA !== puntajeB) {
+            setGanadorJuego((puntajeA > puntajeB) ? "A" : "B")
+        }
+        setIdxJugada(nextIdx)
+        setJugadorA({
+            puntaje: puntajeA,
+            cartaJugada: cartaA,
+            statusGanador: (ganadorJugada === 'A')
+        })
+        setJugadorB({
+            puntaje: puntajeB,
+            cartaJugada: cartaB,
+            statusGanador: (ganadorJugada === 'B')
+        })
+        if (esUltimaCarta) {
+            setStatusJuego("FINALIZADO")
+        }
+    }
  
     return (
         <GameDisplay
