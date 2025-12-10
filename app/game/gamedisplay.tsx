@@ -3,56 +3,100 @@ import { PanelJugador } from "./panelJugador"
 
 export function GameDisplay(props: any) {
     const statusJuego: string = props.statusJuego
-    if (statusJuego == "NO-INICIADO") {
-        return (
-        <div>
-            <div>WAR Game</div>
-            <div>
-                <button onClick={() => {
-                    if (props.onIniciarJuego) {
-                        props.onIniciarJuego()
-                    }
-                }}>Iniciar Juego</button>
-            </div>
-        </div>
-        )
-    }
     return (
-        <div style={{ display: 'flex', flexDirection: "column" }}>
+        <div style={{
+            display: 'flex', 
+            flexDirection: "column",
+            alignItems: 'center',
+            gap: '20px',
+            padding: '20px',
+            minHeight: '100vh'
+        }}>
             <div>
-                <h1>WAR Game</h1>
+                <h1 style={{ fontSize: 20, marginBottom: 20 }}>WAR Game</h1>
             </div>
             <div>
                 <button type="button" onClick={() => {
                     if (props.onIniciarJuego) {
                         props.onIniciarJuego()
                     }
+                }} style={{
+                    padding: '10px 20px',
+                    fontSize: '16px',
+                    borderRadius: '5px',
+                    cursor: 'pointer',
+                    backgroundColor: '#333',
+                    color: 'white',
+                    border: 'none',
                 }}>Iniciar Juego</button>
             </div>
-            <div style={{ flexDirection: "row" }}>
-                <div style={{ margin: 5 }}>
+            {(statusJuego !== "NO-INICIADO")
+            ? (<div style={{
+                display: 'flex',
+                flexDirection: "row",
+                justifyContent: 'center',
+                gap: '40px',
+                width: '100%',
+                maxWidth: '800px'
+            }}>
+                <div style={{
+                    flex: 1,
+                    minWidth: '300px'
+                }}>
                     <PanelJugador
                         nombre="Jugador A"
                         puntaje={props.jugadorA.puntaje}
                         cartaJugada={props.jugadorA.cartaJugada}
+                        statusGanador={props.jugadorA.statusGanador}
                     /> 
                 </div>
-                <div style={{ margin: 5 }}>
+                <div style={{
+                    flex: 1,
+                    minWidth: '300px'
+                }}>
                     <PanelJugador
                         nombre="Jugador B"
                         puntaje={props.jugadorB.puntaje}
                         cartaJugada={props.jugadorB.cartaJugada}
+                        statusGanador={props.jugadorB.statusGanador}
                     /> 
                 </div>
-            </div>
-            <div>{(statusJuego === "FINALIZADO") ? "JUEGO FINALIZADO" : (
-                <button type="button" disabled={(statusJuego === "FINALIZADO")} onClick={() => {
-                    if (props.onRobarCarta) {
-                        props.onRobarCarta()
-                    }
-                }}>Robar Carta</button>
+            </div>) : null}
+            {(statusJuego !== "NO-INICIADO")
+            ? (<div style={{
+                marginTop: '20px'
+            }}>{(statusJuego === "FINALIZADO") 
+                ? (
+                    <div style={{ 
+                        fontSize: '14px', 
+                        fontWeight: 'bold', 
+                        color: '#FF4500',
+                        padding: '10px',
+                        border: '2px solid #FF4500',
+                        borderRadius: '5px'
+                    }}>JUEGO FINALIZADO</div>
+                ) 
+                : (
+                    <button type="button" disabled={(statusJuego === "FINALIZADO")} onClick={() => {
+                            if (props.onRobarCarta) {
+                                props.onRobarCarta()
+                            }
+                        }}
+                        style={{
+                            padding: '15px 30px',
+                            fontSize: '18px',
+                            fontWeight: 'bold',
+                            borderRadius: '8px',
+                            cursor: 'pointer',
+                            // Estilo similar al botón en la imagen
+                            backgroundColor: '#333', 
+                            color: 'white',
+                            border: '2px solid #666',
+                            boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
+                            transition: 'background-color 0.3s',
+                        }}>Robar Carta</button>
             )}
-            </div>
+            </div>) : null}
         </div>
     )
 }
