@@ -5,6 +5,10 @@ import type { Carta, Jugador, StatusMazo } from "~/gameLogic/models"
 import { GameDisplay } from "./gamedisplay"
 
 
+/**
+ * Componente central del Juego. Lógica de juego WAR.
+ * @returns renderizado del juego
+ */
 export function Game() {
 
     const [statusJuego, setStatusJuego] = useState("NO-INICIADO")
@@ -15,7 +19,7 @@ export function Game() {
     const [jugadorA, setJugadorA] = useState<Jugador>({ puntaje: 0, cartaJugada: null, statusGanador: false })
     const [jugadorB, setJugadorB] = useState<Jugador>({ puntaje: 0, cartaJugada: null, statusGanador: false })
 
-    async function iniciarJuego() {
+    async function iniciarJuego(): Promise<void> {
         const mazoParaA: Carta[] = (await getMazoDesdeAPI()).map(c => convApi2Carta(c))
         const mazoParaB: Carta[] = (await getMazoDesdeAPI()).map(c => convApi2Carta(c))
         console.log(`Num cartas mazos: A=${mazoParaA.length}, B=${mazoParaB.length}`)
@@ -40,9 +44,10 @@ export function Game() {
             statusGanador: (ganadorJugada === 'B')
         })
         setStatusJuego("INICIADO")
+        return
     }
 
-    async function robarCarta() {
+    async function robarCarta(): Promise<void> {
         const nextIdx = idxJugada + 1
         if (nextIdx >= mazoA.length) return;
         const esUltimaCarta = (mazoA.length === nextIdx+1) || (mazoB.length === nextIdx+1) 
@@ -71,6 +76,7 @@ export function Game() {
         if (esUltimaCarta) {
             setStatusJuego("FINALIZADO")
         }
+        return
     }
  
     return (

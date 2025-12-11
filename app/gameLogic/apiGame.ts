@@ -14,7 +14,11 @@ const numeroConversor = {
     "KING": "K"
 } 
 
-async function getCardsFromAPI() {
+/**
+ * Obtiene desde API mazo de 52 cartas desordenadas
+ * @returns Mazo con cartas en desorden
+ */
+async function getCardsFromAPI(): Promise<any> {
     const response = await fetch("https://deckofcardsapi.com/api/deck/new/draw/?count=52" )
     if (response.ok) {
         return response.json()
@@ -22,6 +26,10 @@ async function getCardsFromAPI() {
     throw Error("deckofcardsapi no responde...")
 }
 
+/**
+ * Extrae las cartas en desorden
+ * @returns solo el arreglo de cartas
+ */
 export async function getMazoDesdeAPI(): Promise<any[]> {
     const shuffled52cards = await getCardsFromAPI()
     console.log({ shuffled52cards })
@@ -33,6 +41,11 @@ export async function getMazoDesdeAPI(): Promise<any[]> {
     return shuffled52cards.cards
 }
 
+/**
+ * Convierte/traduce una carta al formato de modelo interno
+ * @param cartaDeAPI una carta en formato desde API
+ * @returns carta en formato interno
+ */
 export function convApi2Carta(cartaDeAPI: any): Carta {
     const pinta = Object.keys(pintaConversor).includes(cartaDeAPI.suit) ? pintaConversor[cartaDeAPI.suit] : "NN"
     const numero = Object.keys(numeroConversor).includes(cartaDeAPI.value) ? numeroConversor[cartaDeAPI.value] : "NN"

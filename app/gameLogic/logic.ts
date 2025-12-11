@@ -24,6 +24,12 @@ function getValorCarta(carta: Carta): number {
     return valorCarta[ carta.numero ]
 }
 
+/**
+ * Calcula quién obtiene punto por una jugada (carta contra carta)
+ * @param cartaA carta desplegada por jugador A
+ * @param cartaB carta desplegada por jugador B
+ * @returns nombre de jugador que obtiene el punto, o vacío ("A", "B", "")
+ */
 export function calcularGanadorJugada(cartaA: Carta, cartaB: Carta): string {
     const valorA = getValorCarta(cartaA)
     const valorB = getValorCarta(cartaB)

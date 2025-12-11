@@ -1,6 +1,11 @@
 import { PanelJugador } from "./panelJugador"
 
 
+/**
+ * Despliegue renderizado del panel general del Juego
+ * @param props campos de entrada (statusJuego: 'NO-INICIADO'/'INICIADO'/'FINALIZADO', jugadorA, jugadorB, onIniciarJuego:callback, onRobarCarta:callback)
+ * @returns renderizado del Juego
+ */
 export function GameDisplay(props: any) {
     const statusJuego: string = props.statusJuego
     return (
@@ -65,6 +70,11 @@ export function GameDisplay(props: any) {
             {(statusJuego !== "NO-INICIADO")
             ? (<div style={{
                 marginTop: '20px'
+            }}>GANADOR ES {(props.jugadorA.puntaje === props.jugadorB.puntaje) ? "EMPATE" : (props.jugadorA.puntaje < props.jugadorB.puntaje) ? "B" : "A"}</div>)
+            : null}
+            {(statusJuego !== "NO-INICIADO")
+            ? (<div style={{
+                marginTop: '20px'
             }}>{(statusJuego === "FINALIZADO") 
                 ? (
                     <div style={{ 
@@ -88,7 +98,6 @@ export function GameDisplay(props: any) {
                             fontWeight: 'bold',
                             borderRadius: '8px',
                             cursor: 'pointer',
-                            // Estilo similar al botón en la imagen
                             backgroundColor: '#333', 
                             color: 'white',
                             border: '2px solid #666',
