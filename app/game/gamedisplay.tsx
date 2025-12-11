@@ -1,5 +1,16 @@
+import type { Jugador } from "~/gameLogic/models"
 import { PanelJugador } from "./panelJugador"
 
+
+function mensajeGanador(puntajeA:number, puntajeB:number): string {
+    if (puntajeA > puntajeB) {
+        return "GANADOR ES A"
+    }
+    if (puntajeA < puntajeB) {
+        return "GANADOR ES B"
+    }
+    return "EMPATE"
+}
 
 /**
  * Despliegue renderizado del panel general del Juego
@@ -8,6 +19,11 @@ import { PanelJugador } from "./panelJugador"
  */
 export function GameDisplay(props: any) {
     const statusJuego: string = props.statusJuego
+    const jugadorA: Jugador = props.jugadorA
+    const jugadorB: Jugador = props.jugadorB
+    const ganador: string = (statusJuego === "FINALIZADO") 
+        ? mensajeGanador(jugadorA.puntaje, jugadorB.puntaje)
+        : ""
     return (
         <div style={{
             display: 'flex', 
@@ -67,10 +83,8 @@ export function GameDisplay(props: any) {
                     /> 
                 </div>
             </div>) : null}
-            {(statusJuego !== "NO-INICIADO")
-            ? (<div style={{
-                marginTop: '20px'
-            }}>GANADOR ES {(props.jugadorA.puntaje === props.jugadorB.puntaje) ? "EMPATE" : (props.jugadorA.puntaje < props.jugadorB.puntaje) ? "B" : "A"}</div>)
+            {(statusJuego === "FINALIZADO")
+            ? (<div style={{ marginTop: '20px', color: '#00FF00', fontWeight: 'bold', fontSize: '16px' }}>{ganador}</div>)
             : null}
             {(statusJuego !== "NO-INICIADO")
             ? (<div style={{

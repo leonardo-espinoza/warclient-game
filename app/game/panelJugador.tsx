@@ -31,7 +31,7 @@ export function PanelJugador(props: any) {
             }}>{props.nombre}</div>
             <div >{props.puntaje} puntos</div>
             <div><CartaDisplay carta={props.cartaJugada} /></div>
-            <div style={{ color: '#00FF00', fontWeight: 'bold', marginTop: '10px' }}>{props.statusGanador ? "PUNTO" : ""}</div>
+            <div style={{ color: '#00FF00', marginTop: '10px' }}>{props.statusGanador ? "PUNTO" : ""}</div>
         </div>
     )
 }
